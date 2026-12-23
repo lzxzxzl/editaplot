@@ -1,28 +1,39 @@
 <div align="center">
   <img src="runtime/src/origin_sciplot/resources/app_icon.png" width="64" alt="EditaPlot icon">
-  <h1>EditaPlot</h1>
-  <p><strong>Give Codex the table. Get an editable scientific figure back in Origin.</strong></p>
-  <p>Understand the data · Choose the view · Customize the style · Verify the deliverables</p>
+  <h1>EditaPlot (Enhanced Fork)</h1>
+  <p><strong>Fast Python/Matplotlib preview first, then faithful editable Origin (.opju) reproduction.</strong></p>
+  <p>Understand the data · Two-stage preview &amp; confirm · Native editable export · Cross-agent compatible</p>
   <p>
     <img alt="Apache-2.0 open source" src="https://img.shields.io/badge/license-Apache--2.0-0f766e?style=flat-square">
     <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows-10%2F11%20x64-315b7d?style=flat-square">
     <img alt="Python 3.11–3.12" src="https://img.shields.io/badge/Python-3.11%E2%80%933.12-315b7d?style=flat-square">
-    <a href="https://github.com/hang-jin/editaplot"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/hang-jin/editaplot?style=social"></a>
+    <a href="https://github.com/hang-jin/editaplot"><img alt="Upstream Repo" src="https://img.shields.io/badge/based%20on-hang--jin%2Feditaplot-2f6f4e?style=flat-square"></a>
   </p>
-  <p><a href="#get-started">Start</a> · <a href="docs/gallery.en.md">Gallery</a> · <a href="#three-common-requests-to-copy">Prompts</a> · <a href="docs/quickstart.en.md">Guide</a> · <a href="README.md">中文</a></p>
+  <p><a href="#fork-enhancements">Enhancements</a> · <a href="#get-started">Start</a> · <a href="docs/gallery.en.md">Gallery</a> · <a href="#three-common-requests-to-copy">Prompts</a> · <a href="docs/quickstart.en.md">Guide</a> · <a href="README.md">中文</a></p>
 </div>
 
-I built EditaPlot to spend less time repeatedly tuning figures and more time discussing the data itself.
+> **Attribution**: This repository is a modified fork of [hang-jin/editaplot](https://github.com/hang-jin/editaplot) under Apache-2.0, retaining the original [LICENSE](LICENSE), [NOTICE](NOTICE), and all 45 verified plotting routes.
 
-Tell Codex what the table contains and what you want to show. It explains each column first, waits for confirmation, then uses local Origin and checks the result.
+## Fork enhancements
 
-EditaPlot is a **Codex Skill, not a standalone plotting application**. You can continue editing curves, axes, and legends in Origin. Within each verified route, you can also specify supported colors, line widths, and layouts.
+1. **Two-stage workflow (Matplotlib preview first → Origin native reproduction)**: Defaults to fast Python/Matplotlib previews and an explicit plotting plan before starting Origin, then reproduces the approved design natively in Origin (`.opju`) with side-by-side visual verification (or exports static Matplotlib figures directly if `.opju` is not requested).
+2. **Read-only source folders & portable workspace outputs**: Writes previews, plans, and deliverables into a dedicated task folder inside the active workspace without modifying source data folders or hardcoding machine paths.
+3. **Cross-agent compatible `SKILL.md`**: Works with **Codex, Antigravity, Claude Code, Cursor, Gemini CLI, Windsurf**, and other agents supporting the `SKILL.md` standard (physical Windows 10/11 x64 + local Origin 2021+ required).
+4. **Origin 2024 SR1 single-pass standalone templates & strict paired-XY validation**: Adds `preview_from_config.py`, `launch_standalone_worker.py`, and single-pass multi-curve / Nyquist / DSC templates with strict paired-XY validation.
 
-**Requirements: a physical Windows 10/11 x64 computer, Codex, and local Origin/OriginPro.** You do not need to open Origin first. macOS, Linux, WSL, and virtual machines are currently unsupported.
+---
+
+EditaPlot helps researchers spend less time repeatedly tuning figures and more time discussing the data itself.
+
+Tell your AI agent what the table contains and what you want to show. It validates and explains each column first, generates a Matplotlib preview for confirmation, then reproduces the editable figure in local Origin and verifies the deliverables.
+
+EditaPlot is a **cross-agent AI Skill, not a standalone plotting application**. You can continue editing curves, axes, and legends in Origin. Within each verified route, you can also specify supported colors, line widths, and layouts.
+
+**Requirements: a physical Windows 10/11 x64 computer, a `SKILL.md`-compatible AI agent, and local Origin/OriginPro (2021+).** You do not need to open Origin first. macOS, Linux, WSL, and virtual machines are currently unsupported.
 
 ## See the results
 
-I redrew all 54 examples from the same teaching tables. Multi-spectrum legends now sit beside the curves, SHAP group contributions have their own column, and matrix scales use six numeric labels. I reopened every project in Origin and verified that the new PNG exports matched pixel for pixel.
+The upstream project ([hang-jin/editaplot](https://github.com/hang-jin/editaplot)) includes **45 public templates** and **54 Origin-verified examples**. Multi-spectrum legends sit beside the curves, SHAP group contributions have their own column, and matrix scales use six numeric labels, each reopened in Origin and checked pixel for pixel.
 
 <!-- gallery:start -->
 
@@ -65,20 +76,20 @@ Rendered in **Origin** using synthetic teaching data. No experimental or clinica
 
 ## Get started
 
-### 1 / Install: give this request to Codex
+### 1 / Install: give this request to your AI agent
 
-You do not need to learn Git first. Copy this into Codex:
+You do not need to learn Git first. Copy this into Codex, Antigravity, Claude Code, Cursor, or another `SKILL.md`-compatible agent:
 
 ~~~text
-Please install EditaPlot from the latest main branch:
-Repository: https://github.com/hang-jin/editaplot
+Please install EditaPlot (enhanced fork) from the latest main branch:
+Repository: https://github.com/lzxzxzl/editaplot
 Keep the complete repository, including runtime, and run its root editaplot.cmd setup and doctor.
 Reuse a compatible 64-bit Python 3.11/3.12 when available; ask before installing Python.
 Do not install or modify Origin, change the registry/DCOM, request administrator rights, or use mouse control.
 Report whether the environment is ready, then ask me for the dataset.
 ~~~
 
-Alternatively, [download the complete ZIP](https://github.com/hang-jin/editaplot/archive/refs/heads/main.zip), extract it, and let Codex install from that folder.
+Alternatively, [download the complete ZIP](https://github.com/lzxzxzl/editaplot/archive/refs/heads/main.zip), extract it, and let your AI agent install from that folder.
 
 **Do not copy only <code>skill/editaplot</code>**. It needs the bundled drawing engine.
 
@@ -86,7 +97,7 @@ Alternatively, [download the complete ZIP](https://github.com/hang-jin/editaplot
 <summary>I use Git; show me the installation commands</summary>
 
 ~~~powershell
-git clone https://github.com/hang-jin/editaplot.git
+git clone https://github.com/lzxzxzl/editaplot.git
 Set-Location editaplot
 .\editaplot.cmd setup
 .\editaplot.cmd doctor
@@ -268,41 +279,10 @@ The local plotting runtime does not initiate a network upload. Files given to Co
 | Check Origin-version boundaries | [2021–2026b compatibility](docs/origin-2021-2026-compatibility.md) |
 | Understand source, dependencies and release scope | [Release boundaries](docs/release-boundaries.md) · [Dependency inventory](docs/dependency-inventory.md) |
 
-## Star trend
+## Open source, attribution, and support
 
-If EditaPlot saved you time, a Star helps other researchers find it. I record only daily repository totals—**not account lists, IDs or personal star timestamps**.
+This fork builds on [hang-jin/editaplot](https://github.com/hang-jin/editaplot) under [Apache License 2.0](LICENSE), keeping all original attribution and [NOTICE](NOTICE) intact. It is not affiliated with, sponsored by, or endorsed by OriginLab Corporation; product names describe compatibility only.
 
-<div align="center">
-  <a href="https://github.com/hang-jin/editaplot"><img src="https://raw.githubusercontent.com/hang-jin/editaplot/metrics/assets/star-trend/stars.svg" width="760" alt="EditaPlot aggregate GitHub Star trend"></a>
-</div>
-
-## Open source, contributing, and support
-
-I independently maintain EditaPlot under [Apache License 2.0](LICENSE). It is not affiliated with, sponsored by or endorsed by OriginLab Corporation; product names describe compatibility only.
-
-Useful feedback includes a shareable minimal example and clear reproduction steps. Do not put medical records, private data, credentials or full private paths in Issues.
+Useful feedback includes a shareable minimal example and clear reproduction steps. Do not put medical records, private data, credentials, or full private paths in Issues. To support the upstream author of the core plotting engine, please visit [hang-jin/editaplot](https://github.com/hang-jin/editaplot).
 
 [Contributing](CONTRIBUTING.md) · [Support scope](SUPPORT.md) · [Security reports](SECURITY.md) · [Privacy](PRIVACY.md)
-
-## Buy me a coffee ☕
-
-If EditaPlot helped, you are welcome to buy me a coffee. Even a small tip encourages continued work on templates and tutorials.
-
-Tips are entirely optional. They do not unlock features, change support priority or affect Apache-2.0 rights. Sharing the project or reporting a useful issue is just as welcome.
-
-<details>
-<summary>WeChat Pay and Alipay support codes</summary>
-
-<div align="center">
-<table>
-  <tr><th align="center">WeChat Pay</th><th align="center">Alipay</th></tr>
-  <tr>
-    <td align="center"><a href="assets/support/wechat-tip.png"><img src="assets/support/wechat-tip.png" width="280" alt="Author-provided WeChat Pay support QR code"></a></td>
-    <td align="center"><a href="assets/support/alipay-tip.png"><img src="assets/support/alipay-tip.png" width="254" alt="Author-provided Alipay support QR code"></a></td>
-  </tr>
-</table>
-</div>
-
-Please do not include experimental data, medical records or account details in a payment note.
-
-</details>

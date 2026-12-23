@@ -23,15 +23,15 @@
 
 ---
 
-我做 EditaPlot，是想少花一些时间反复调图，多留一些时间讨论数据本身。你把表格和想表达的问题告诉 Codex（或其他支持 Skill 的 AI 代理），它会先说明每列的用途，等你确认后，再调用本机 Origin 绘图和检查结果。
+EditaPlot 旨在减少反复调图的时间，把精力留给数据本身。你把表格和想表达的问题告诉 AI 代理（Codex、Antigravity、Claude Code、Cursor 等），它会先校验并说明每列用途，在阶段一用 Python/Matplotlib 快速出预览图并等你确认，最后再调用本机 Origin 原生复现可编辑的 `.opju` 工程并验收交付。
 
-它是一个 **Codex Skill，不是独立绘图软件**。你仍然可以在 Origin 中继续编辑曲线、坐标轴和图例；配色、线宽与版式也可以在已支持的范围内按你的需求调整。
+它是一个 **跨工具通用的 AI Skill，不是独立绘图软件**。你仍然可以在 Origin 中继续编辑曲线、坐标轴和图例；配色、线宽与版式也可以在已支持的范围内按你的需求调整。
 
-**使用前提：Windows 10/11 x64 实体电脑 + Codex + 本机 Origin/OriginPro。** 日常使用不需要提前打开 Origin；Mac、Linux、WSL 和虚拟机暂不支持。
+**使用前提：Windows 10/11 x64 实体电脑 + 支持 `SKILL.md` 的 AI 工具 + 本机 Origin/OriginPro（2021+）。** 日常使用不需要提前打开 Origin；Mac、Linux、WSL 和虚拟机暂不支持。
 
 ## 先看看能画什么
 
-这次我用原来的教学数据重画了全部 54 张示例图。光谱图把多条曲线的图例移到右侧，SHAP 汇总图给分组贡献留了独立一栏，热图的色标只标出六个数值。每份工程都在 Origin 中重新打开过，重导的 PNG 与首次交付图逐像素一致。
+原项目（[hang-jin/editaplot](https://github.com/hang-jin/editaplot)）自带 **45 套公开模板** 与 **54 张实机核验示例图**。光谱图把多条曲线的图例移到右侧，SHAP 汇总图给分组贡献留了独立一栏，热图的色标只标出六个数值。每份工程都在 Origin 中重新打开过，重导的 PNG 与首次交付图逐像素一致。
 
 <!-- gallery:start -->
 
@@ -259,41 +259,10 @@ XPS、GSAS、SHAP、寿命或带隙等有专门的科学边界。绘图层不会
 | 查 Origin 版本适配边界 | [2021–2026b 兼容说明](docs/origin-2021-2026-compatibility.md) |
 | 了解源码、依赖与公开范围 | [发布边界](docs/release-boundaries.md) · [依赖清单](docs/dependency-inventory.md) |
 
-## Star 趋势
+## 开源、署名与支持
 
-如果它帮你省下了调图时间，欢迎点个 Star，让更多有需要的人找到它。我只按日记录仓库 Star 总数，**不保存或展示用户名单、账号 ID 或个人加星时间**。
+本仓库基于原作者 [hang-jin/editaplot](https://github.com/hang-jin/editaplot) 二次修改，沿用 [Apache License 2.0](LICENSE) 开源许可并保留全部原署名与 [NOTICE](NOTICE)。项目与 OriginLab Corporation 没有隶属、赞助或背书关系，相关名称仅说明兼容性。
 
-<div align="center">
-  <a href="https://github.com/hang-jin/editaplot"><img src="https://raw.githubusercontent.com/hang-jin/editaplot/metrics/assets/star-trend/stars.svg" width="760" alt="EditaPlot GitHub Star 总数趋势"></a>
-</div>
-
-## 开源、贡献与支持
-
-我以 [Apache License 2.0](LICENSE) 开源并独立维护 EditaPlot。项目与 OriginLab Corporation 没有隶属、赞助或背书关系，相关名称仅说明兼容性。
-
-欢迎提供可公开的最小示例和清楚的复现步骤；请勿在 Issue 放病历、私有数据、凭据或完整私人路径。
+欢迎提供可公开的最小示例和清楚的复现步骤；请勿在 Issue 放病历、私有数据、凭据或完整私人路径。如需向原项目核心引擎作者表达赞赏，请前往原仓库 [hang-jin/editaplot](https://github.com/hang-jin/editaplot) 主页支持。
 
 [贡献说明](CONTRIBUTING.md) · [支持范围](SUPPORT.md) · [安全报告](SECURITY.md) · [隐私](PRIVACY.md)
-
-## 请我喝杯咖啡 ☕
-
-如果 EditaPlot 对你有用，可以随意请我喝杯咖啡。一毛、两毛或几块钱，对我来说都是鼓励，也支持我继续维护模板和教程。
-
-赞赏完全自愿，不会解锁任何额外功能，不改变问题处理顺序或 Apache-2.0 权利。不赞赏也没关系，分享项目和一条有用的反馈同样帮得上忙。
-
-<details>
-<summary>微信与支付宝赞赏码</summary>
-
-<div align="center">
-<table>
-  <tr><th align="center">微信支付</th><th align="center">支付宝</th></tr>
-  <tr>
-    <td align="center"><a href="assets/support/wechat-tip.png"><img src="assets/support/wechat-tip.png" width="280" alt="作者提供的微信赞赏码"></a></td>
-    <td align="center"><a href="assets/support/alipay-tip.png"><img src="assets/support/alipay-tip.png" width="254" alt="作者提供的支付宝收款码"></a></td>
-  </tr>
-</table>
-</div>
-
-请勿在付款备注中填写实验数据、病历、账号等敏感信息。
-
-</details>
