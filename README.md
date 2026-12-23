@@ -1,18 +1,29 @@
 <div align="center">
   <img src="runtime/src/origin_sciplot/resources/app_icon.png" width="64" alt="EditaPlot 图标">
-  <h1>EditaPlot · 艾迪图</h1>
-  <p><strong>把表格交给 Codex，把可编辑的科研图带回 Origin</strong></p>
-  <p>理解数据 · 选择表达 · 定制样式 · 检查交付</p>
+  <h1>EditaPlot · 艾迪图（增强版 Fork）</h1>
+  <p><strong>先用 Python/Matplotlib 快速预览定稿，再一键还原为可编辑 Origin（.opju）科研图</strong></p>
+  <p>理解数据 · 两阶段预览定稿 · 原生可编辑导出 · 跨 AI 工具通用</p>
   <p>
     <img alt="Apache-2.0 开源" src="https://img.shields.io/badge/license-Apache--2.0-0f766e?style=flat-square">
     <img alt="Windows 10/11 x64" src="https://img.shields.io/badge/Windows-10%2F11%20x64-315b7d?style=flat-square">
     <img alt="Python 3.11–3.12" src="https://img.shields.io/badge/Python-3.11%E2%80%933.12-315b7d?style=flat-square">
-    <a href="https://github.com/hang-jin/editaplot"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/hang-jin/editaplot?style=social"></a>
+    <a href="https://github.com/hang-jin/editaplot"><img alt="Upstream Repo" src="https://img.shields.io/badge/based%20on-hang--jin%2Feditaplot-2f6f4e?style=flat-square"></a>
   </p>
-  <p><a href="#开始使用">三步开始</a> · <a href="docs/gallery.md">看图选模板</a> · <a href="#三种常用提问直接复制">复制提示词</a> · <a href="docs/quickstart.zh-CN.md">完整教程</a> · <a href="README.en.md">English</a></p>
+  <p><a href="#本分支新增改进">新增改进</a> · <a href="#开始使用">三步开始</a> · <a href="docs/gallery.md">看图选模板</a> · <a href="#三种常用提问直接复制">复制提示词</a> · <a href="docs/quickstart.zh-CN.md">完整教程</a> · <a href="README.en.md">English</a></p>
 </div>
 
-我做 EditaPlot，是想少花一些时间反复调图，多留一些时间讨论数据本身。你把表格和想表达的问题告诉 Codex，它会先说明每列的用途，等你确认后，再调用本机 Origin 绘图和检查结果。
+> **来源声明**：本仓库基于原作者开源项目 [hang-jin/editaplot](https://github.com/hang-jin/editaplot)（Apache-2.0 许可）进行二次改进，完整保留原仓库 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与全部 45 套已核验绘图引擎。
+
+## 本分支新增改进
+
+1. **两阶段工作流（Matplotlib 预览定稿 → Origin 原生复现）**：默认先用 Python（`matplotlib`）快速生成预览图和绘图计划（明确列出输出目录和待建文件），确认满意后再启动 Origin 原生重建 `.opju` 并将成品与预览图并排核对；若不需要 `.opju`，也可直接按高清 PNG/PDF/SVG 结案。
+2. **源数据目录严格只读 + 跨电脑可移植输出**：默认输出到当前工作目录下的独立任务文件夹，绝不向原始数据文件夹写入任何文件，也不在 Skill 中写死个人电脑路径。
+3. **跨 AI 工具通用**：采用标准 `SKILL.md` 结构，去除特定宿主路径绑定，适用于 **Codex、Antigravity、Claude Code、Cursor、Gemini CLI、Windsurf** 等主流支持 Skill 的 AI 工具（仍需 Windows 10/11 x64 实体机 + 本机 Origin 2021+）。
+4. **Origin 2024 SR1 单进程直出模板与严格数据校验**：新增 `preview_from_config.py`（预览与正式图共用同一份 `worker-config.json`）、`launch_standalone_worker.py` 以及多曲线 XY / 等比例 Nyquist / DSC 切线阴影插图模板，并加入严格成对 X/Y 校验以防坏数据静默错位。
+
+---
+
+我做 EditaPlot，是想少花一些时间反复调图，多留一些时间讨论数据本身。你把表格和想表达的问题告诉 Codex（或其他支持 Skill 的 AI 代理），它会先说明每列的用途，等你确认后，再调用本机 Origin 绘图和检查结果。
 
 它是一个 **Codex Skill，不是独立绘图软件**。你仍然可以在 Origin 中继续编辑曲线、坐标轴和图例；配色、线宽与版式也可以在已支持的范围内按你的需求调整。
 
@@ -63,26 +74,26 @@
 
 ## 开始使用
 
-### 1 / 安装：这段话交给 Codex
+### 1 / 安装：这段话交给你的 AI 工具（Codex / Antigravity / Claude Code / Cursor 等）
 
-不会 GitHub 也没关系，把下面这段话复制给 Codex：
+不会 GitHub 也没关系，把下面这段话复制给你的 AI 工具：
 
 ~~~text
-请帮我安装最新 main 版 EditaPlot：
-仓库：https://github.com/hang-jin/editaplot
+请帮我安装最新 main 版 EditaPlot（增强版）：
+仓库：https://github.com/lzxzxzl/editaplot
 请下载并保留完整仓库（包括 runtime），运行根目录 editaplot.cmd setup 和 doctor。
 优先复用已有的 64 位 Python 3.11/3.12；需要安装 Python 时先问我。
 不要安装或修改 Origin，不要修改注册表、DCOM，也不要申请管理员权限或控制鼠标。
 完成后用中文告诉我环境是否就绪，再让我提供数据。
 ~~~
 
-也可以[下载完整 ZIP](https://github.com/hang-jin/editaplot/archive/refs/heads/main.zip)，完整解压后让 Codex 在该文件夹里安装。**不要只复制 <code>skill/editaplot</code> 子目录**，它需要仓库中的绘图引擎。
+也可以[下载完整 ZIP](https://github.com/lzxzxzl/editaplot/archive/refs/heads/main.zip)，完整解压后让 AI 工具在该文件夹里安装。**不要只复制 <code>skill/editaplot</code> 子目录**，它需要仓库中的绘图引擎。
 
 <details>
 <summary>我会用 Git，直接给我安装命令</summary>
 
 ~~~powershell
-git clone https://github.com/hang-jin/editaplot.git
+git clone https://github.com/lzxzxzl/editaplot.git
 Set-Location editaplot
 .\editaplot.cmd setup
 .\editaplot.cmd doctor
@@ -116,7 +127,18 @@ Set-Location editaplot
 
 我会让 Skill 先完成本机绘图检查，再处理正式数据；不会补造原文件没有的测量值、分峰或误差。
 
-正式结果默认集中保存在原始数据旁的新文件夹中：
+本增强版默认**不向源数据目录写入任何内容**，预览图、绘图计划和正式结果统一输出到**当前工作目录**下的独立任务文件夹中（支持先用 Matplotlib 快速预览微调，确认后再由 Origin 原生复现 `.opju`）：
+
+~~~text
+<当前工作目录>/<任务名>/
+  worker-config.json
+  preview/
+    *.png
+  output/
+    *.opju / *.png
+~~~
+
+> 若直接调用原版内置 `editaplot.cmd render` 而不指定 `--output-dir`，原版底层默认行为如下：
 
 ~~~text
 我的数据.csv
