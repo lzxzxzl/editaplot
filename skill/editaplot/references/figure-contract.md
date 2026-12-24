@@ -40,6 +40,9 @@ Reviewer risk:
   matrices, and heatmaps unless the user explicitly confirms an exact replacement and that override
   route has been independently verified and read back. A reference image alone cannot reassign them.
 - Avoid rainbow maps, ornamental 3D, shadows, glossy bars, and unjustified smoothing.
+- Use native Origin text for visible titles, legends and annotations; retain real axis tick
+  labels. Do not silently replace them with glyph outlines or images to hide a renderer fault.
+  Diagnose unwanted overbars and preserve direct editing via [native-text-rendering.md](native-text-rendering.md).
 - Use direct labels when stable and readable; otherwise keep an editable legend. Legend overlap is
   not a hard failure when the OPJU remains editable.
 - Resolve page size, margins, font sizes, line widths, error widths, and symbol sizes together from

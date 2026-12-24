@@ -36,8 +36,9 @@ Windows host whenever that fact is unknown. VMs remain unsupported in V1.
 Request only the permissions needed for the current local workflow:
 
 1. Read the complete EditaPlot repository, selected table, and optional reference image.
-2. Write to the repository for `.editaplot-venv`, to the current user's Codex Skill directory for
-   setup/update, and to the source data folder for the timestamped delivery directory.
+2. Write to the repository for `.editaplot-venv`, to the active host's user Skill directory for
+   setup/update, and to the active working directory (workspace) or user-confirmed output folder
+   for previews, plans, and deliverables. Keep source data directories strictly read-only.
 3. Run the local batch launcher, PowerShell/Python subprocesses, and an EditaPlot-owned Origin
    process in the same active interactive Windows user session.
 4. Use network access only for repository download/update and the locked dependency source.
@@ -189,6 +190,20 @@ After setup, run `editaplot.cmd gallery` to list representative cases. Use
 Combine filters to intersect results. If no cases match, try a broader term. Each match links the
 figure, the exact synthetic sample and an input template that may contain prefilled rows.
 Replace those rows. Check signs and units before mapping data, especially for impedance and CV.
+
+## Native-text final export on Origin 2024 and affected builds
+
+The paired `scripts/launch_standalone_export.py` launcher and `scripts/standalone_origin_export.py`
+recovery worker (for post-render recovery after `editaplot.cmd render`), as well as
+`scripts/launch_standalone_worker.py` (for single-pass custom figure build and export), are
+separate from the engine CLI; they do not add a `doctor`, `render`, or `verify` flag. Follow
+[native-text-rendering.md](native-text-rendering.md) for configuration, dedicated-process launch,
+and evidence requirements. Use them after a successful normal smoke, never to recover from rejected
+approval or COM activation failure. On **Origin 2024 (`10.1.x`, including verified SR1 `10.1.0.178`)**
+or any build where external COM adds overbars to plain native text, proactively use standalone
+execution for final native-text save/export instead of delivering COM exports. Standard project
+readbacks, template checks, and visual overbar QA still apply; preserve and link the standalone
+verification report.
 
 ## Beginner entry point
 
@@ -365,13 +380,13 @@ Do not promise that every computer will finish inside five minutes, and do not b
 when local events show an Origin or filesystem stage. Report the command, last event type/step,
 its `elapsed_seconds`, whether a confirmation was pending, and whether this was first-time setup.
 
-For an ordinary render, omit `--output-dir`. The runtime creates a unique folder named
-`<source_stem>_EditaPlot_YYYYMMDD_HHMMSS` directly beside the original CSV/TXT/XLS/XLSX file. This
-keeps one dataset and all of its deliverables together instead of writing to the repository, Skill
-directory, current working directory, or a shared global output location. Honor an explicit
-`--output-dir` only when the user asks for a different destination. If the host exposes only a
-temporary copy of an attachment, obtain the intended original folder from the user before rendering;
-the temporary filename alone cannot reveal that folder safely.
+To keep source data folders strictly read-only, always pass an explicit
+`--output-dir <workspace-task-output-dir>` inside the active working directory (or the output
+folder explicitly confirmed by the user in the plotting plan). Only omit `--output-dir` when the
+user explicitly asks to write beside the source file; otherwise the engine defaults to creating
+`<source_stem>_EditaPlot_YYYYMMDD_HHMMSS` next to the source table. If the host exposes only a
+temporary copy of an attachment and no workspace is open, ask once for the intended local output
+folder before rendering.
 
 ## Expected artifacts
 

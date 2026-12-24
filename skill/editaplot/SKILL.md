@@ -48,7 +48,10 @@ rendering, exporting, and readback.
        4. **向用户展示预览图与简明绘图计划并等待确认**：计划中必须明确列出：(a) 识别到的数据列、分组与视觉方案；(b) **准备输出到哪个具体目录**；(c) **将新建或修改哪些具体文件**（如 `.opju`、`.png` 等），并确认不会修改源数据目录。在用户确认定稿前，**绝不启动 Origin**。
      - **阶段二：用户确认定稿后 → 启动 Origin 原生复现并对照验收**
        1. 等用户对 Matplotlib 预览图微调满意并确认计划后，才启动一次独立 Origin 进程，**严格对照定稿的 Matplotlib 预览图与同一份配置参数**，在 Origin 中重建为**原生可编辑 `.opju`** 并导出高清图（严禁把 Matplotlib 位图贴进 Origin 冒充可编辑图，也禁止将文字转轮廓）。
-       2. 导出后必须完成三项核验：(a) 原生文字“编辑—回读—还原”测试；(b) 保存并重新打开 `.opju` 校验数据绑定与轴范围；(c) **将 Origin 成品 PNG 与阶段一定稿的 Matplotlib 预览 PNG 并排肉眼比对**，确保版式、配色、刻度、图例与标注高度一致后再交付；若存在受 Origin 限制的细微差异，如实说明。
+       2. **防文字上横线硬红线（Origin 2024 / `10.1.x` 必看）**：只要检测到本机 Origin 为 **Origin 2024（`10.1.x`，包括 SR1 `10.1.0.178`）** 或使用自定义脚本绘图，**禁止通过外部 COM（`originpro` 外部连接模式）做最终保存与导出**（外部 COM 导出会触发 Origin 2024 已知渲染缺陷，导致坐标轴标题、图例和标注文字上方全部多出异常横线/overbar）。
+          - 定制/脚本绘图：一律通过 `scripts/launch_standalone_worker.py` 在独立 Origin 进程的内嵌 Python 中一步建图并导出；
+          - 内置 `editaplot.cmd render` 标准模板（底层默认走 COM）：若本机为 Origin 2024（`10.1.x`）或成图出现任何文字上横线，交付前**必须**紧接着通过 `scripts/launch_standalone_export.py` 在独立 Origin 进程中重新保存并导出干净图片（详见 [native-text-rendering](references/native-text-rendering.md)）。
+       3. 导出后必须完成三项核验：(a) 原生文字“编辑—回读—还原”测试；(b) 保存并重新打开 `.opju` 校验数据绑定与轴范围；(c) **将 Origin 成品 PNG 与阶段一定稿的 Matplotlib 预览 PNG 并排肉眼比对，并逐一检查所有坐标轴标题、图例、曲线标签与峰位标注上方是否出现异常横线（overbar）**；如发现横线，视觉验收判定为不通过，必须改用独立进程重导，严禁交付带横线的成图或把文字转曲隐藏。确保版式、配色、刻度、图例与标注高度一致后再交付；若存在受 Origin 限制的细微差异，如实说明。
      - **可选轻量结案分支**：若用户在阶段一看完 Matplotlib 预览图已完全满意，且**明确说明“不需要 `.opju` 可编辑源文件，只要高清静态图即可”**，则可按用户要求的分辨率与格式（如 600 DPI PNG / PDF / SVG）直接用 Matplotlib 导出到 `output/` 结案，并明确告知本次未生成 `.opju`（严禁将纯 Matplotlib 导出冒充为 Origin 成果）。
 3. **预览与正式图共用同一份设置，合并轮次提速**：
    - 对于已有模板的多曲线图型（如拉伸、压缩、循环曲线等 Origin 三行表头 CSV），直接用**一条命令**运行 `scripts/templates/preview_from_config.py --auto-multi-xy --task-dir <当前工作目录>/<任务名> --csv <csv1> [<csv2> ...]`（如宿主有独立展示/附件目录可附加 `--stage-dir <展示目录>`；并确保完整读取命令标准输出），**一轮完成**“严格成对校验 + 自动生成 `worker-config.json` + Matplotlib 预览渲染 + 复制展示图”。
@@ -56,7 +59,7 @@ rendering, exporting, and readback.
    - 用户提出微调时只改同一份 `worker-config.json`（或阶段一 Matplotlib 脚本与样式规格）重出预览；确认定稿后，Origin 直接沿用**同一份配置与预览基准**复现正式图。
 4. **附件直读，禁止绕路解析文本**：用户通过聊天附件上传 CSV/Excel/图片时，第一时间直接读取宿主暴露的附件文件或用户指定的本地原始路径；不要写脚本从对话日志中重新提取粘贴文本。
 5. **先查速查表与现成定制模板，减少试错轮次**：当用户需求超出内置标准模板能力时，先阅读 [origin-custom-recipes](references/origin-custom-recipes.md)，优先直接复用 `scripts/templates/` 下已验证的单进程模板换数据微调，不要从零盲试 LabTalk 语法。
-6. **Origin 2024 SR1 定制图走“单次独立进程直建直出”**：在完成一次连通门禁（`origin-smoke`）后，针对已复现上划线缺陷的 Origin 2024 SR1（`10.1.0.178`），定制绘图直接使用 `scripts/launch_standalone_worker.py` 启动**单个**独立 Origin 进程并在其内嵌 Python 中一步完成建表、绘图、原生文字“编辑—回读—还原”测试、保存重开校验与导出；避免每轮先 COM 建草稿再二次独立重开的双重冷启动。
+6. **Origin 2024（`10.1.x`）与定制图走“单次独立进程直建直出”，根除文字上横线**：在完成一次连通门禁（`origin-smoke`）后，针对 Origin 2024（`10.1.x`，包括已复现上横线缺陷的 Origin 2024 SR1 `10.1.0.178`）或任何定制绘图，**一律使用 `scripts/launch_standalone_worker.py` 启动单个独立 Origin 进程**，在其内嵌 Python 中一步完成建表、绘图、原生文字“编辑—回读—还原”测试、保存重开校验与导出；切勿先用外部 COM 脚本导出草图或直接交付 COM 导出图。若使用了内置 `editaplot.cmd render`（COM），随后立即调用 `scripts/launch_standalone_export.py` 完成独立进程重导。
 7. **按需导出格式并精简轮次**：若用户明确指定输出格式（例如“只要 opju 和 png”），定制单进程脚本只导出用户要求的格式，不额外耗时导出未请求的 PDF/TIF；探测命令与同文件编辑尽量合并执行，减少无谓往返。
 
 ## Native text must remain directly editable
@@ -65,13 +68,21 @@ Use native Origin text for titles, axis titles, legends and annotations, and kee
 their axes. Do not substitute visible glyph outlines/images plus hidden text for editable labels
 unless the user explicitly requests outlines. Include a text edit/readback test in verification.
 
-Before final export on the locally reproduced Origin 2024 SR1 build (10.1.0.178), or whenever
-plain native text acquires unwanted overbars, read [native-text-rendering](references/native-text-rendering.md).
-For this verified affected build, perform the final native-text save/export in a dedicated
-standalone Origin process with embedded Python after successful smoke. This preserves native
-editing and avoids the reproduced COM renderer fault. Other builds require an appropriate text
-probe; do not assume a passing COM smoke proves clean text rendering. Keep the same data,
-template and approval gates, then verify the new OPJU, PNG/PDF/TIF and visual result.
+**Mandatory Origin 2024 (`10.1.x`) overbar guardrail**: External COM (`originpro` external mode)
+exports on Origin 2024 / 2024 SR1 (verified on build `10.1.0.178`, `@V=10.100178`) are known to
+trigger an Origin renderer bug that draws unwanted horizontal overbars above plain native text
+(axis titles, legends, peak labels, and annotations). Before final export on **any** Origin 2024
+(`10.1.x`) installation, or whenever plain native text acquires unwanted overbars on any build,
+read [native-text-rendering](references/native-text-rendering.md) and **never deliver external-COM
+exported images**:
+- For custom/scripted figures, build, save, verify, and export directly inside a dedicated
+  standalone Origin process via `scripts/launch_standalone_worker.py`.
+- For built-in `editaplot.cmd render` templates (which run over COM), perform the final native-text
+  save/export in a dedicated standalone Origin process via `scripts/launch_standalone_export.py`
+  immediately after render/smoke.
+A passing COM smoke does **not** prove clean text rendering. Always inspect every text object in
+the final PNG for unwanted overbars before delivery. Keep the same data, template and approval
+gates, then verify the new OPJU, requested image/document exports, and visual result.
 
 ## Choose the entry point
 

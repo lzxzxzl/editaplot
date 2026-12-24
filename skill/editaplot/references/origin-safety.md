@@ -60,7 +60,15 @@
 
 ## Instance lifecycle
 
-- Use the external `originpro` / Origin Automation Server route.
+- Use the external `originpro` / Origin Automation Server route by default for standard engine
+  templates. However, on **Origin 2024 (`10.1.x`, including verified SR1 `10.1.0.178`)** or any
+  build where COM export produces unwanted native-text overbars, proactively use the bounded
+  dedicated standalone Origin process (`scripts/launch_standalone_worker.py` for single-pass custom
+  figures, or `scripts/launch_standalone_export.py` post-render recovery after `editaplot.cmd render`)
+  as documented in [native-text-rendering.md](native-text-rendering.md). Never deliver external-COM
+  exported images containing overbars. This exception does not bypass failed activation, ownership,
+  queue, or exact-command approval checks, and does not grant permission to modify the Origin
+  installation or global settings.
 - Use `launch_isolated` / `new_isolated` by default. The Skill starts and owns a dedicated Origin
   instance, visible or hidden as needed; the user does not need to open an Origin window in advance.
 - The isolated route follows the official `Application` behavior, which creates a new instance.

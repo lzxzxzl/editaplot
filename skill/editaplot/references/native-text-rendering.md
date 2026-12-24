@@ -23,11 +23,19 @@ the user sees image/size properties instead of Origin's Text properties dialog.
    license problem merely from a similar forum post.
 2. If COM output has bars, reopen the **same** OPJU in a separately launched ordinary Origin
    process and export it using that process's embedded Python. Compare the two exports.
-3. On the local verified Origin 2024 SR1 build (numeric `@V=10.100178`, product build 10.1.0.178),
-   this comparison reproduced bars under COM and clean native text under standalone execution.
-   On that unchanged host/build, use standalone execution for final native-text save/export
-   instead of repeating the known defective COM export. Other versions remain capability-gated;
-   do not claim every 2024 installation fails or every later version is fixed.
+3. On Origin 2024 / 2024 SR1 (verified on numeric `@V=10.100178`, product build `10.1.0.178`),
+   this comparison reproduced overbars under external COM and clean native text under standalone
+   embedded-Python execution. On **any Origin 2024 (`10.1.x`) installation** (or any build where
+   COM exports show unwanted overbars), proactively use dedicated standalone execution for final
+   native-text save/export instead of delivering COM exports:
+   - **Custom/scripted figures (preferred single-pass route)**: use `scripts/launch_standalone_worker.py`
+     so table creation, plotting, text edit/readback verification, OPJU save/reopen, and image export
+     all run inside one dedicated standalone Origin process (avoiding COM export altogether).
+   - **Built-in `editaplot.cmd render` templates (post-render recovery)**: run `scripts/launch_standalone_export.py`
+     with `scripts/standalone_origin_export.py` immediately after render to reopen and re-export
+     clean native text without overbars.
+   Other Origin versions (such as 2024b+) remain capability-gated and still require visual overbar
+   inspection; do not assume a passing COM smoke guarantees clean text rendering.
 
 ## Bounded standalone save/export recovery
 
@@ -49,7 +57,8 @@ An exact-command sandbox/current-user approval handoff still applies to launchin
 Only the owned dedicated process may execute `doc -s;exit;`. Keep diagnostics on failure and do
 not hard-kill a timed-out process or keep launching duplicates.
 
-1. Make a fresh source-adjacent output folder and write `standalone-export-config.json` there:
+1. Make a fresh output folder inside the active working directory (never inside the read-only
+   source data folder) and write `standalone-export-config.json` there:
 
    ```json
    {

@@ -64,10 +64,32 @@ prove that every template is available. Apply the selected template's capability
   documented point-sized vertical-bar symbol kind `10` when phase ticks exist. Symbol `58` is a
   full-height X-position line and must not be accepted as a Rietveld reflection tick.
 
+## Native-text editability and rendering
+
+- Titles, axis titles, legends and annotations must remain real native Origin text. A path/image
+  object that opens Size/Image properties is not directly editable text; hidden source labels do
+  not make visible outlines satisfy that requirement. Respect an explicit user request for outlines.
+- Verify at least one text edit/readback/restore and confirm both native axis label sets where
+  present. Native legends must reference real plot samples. Do not freeze tick numbers into outlines.
+- A passing COM smoke does **not** exclude the Origin 2024 (`10.1.x`, including SR1 `10.1.0.178`)
+  overbar fault. Read [native-text-rendering.md](native-text-rendering.md) and proactively use
+  dedicated standalone execution (`scripts/launch_standalone_worker.py` for custom scripts, or
+  `scripts/launch_standalone_export.py` post-render recovery after `editaplot.cmd render`) on
+  Origin 2024 (`10.1.x`) or any affected build, then recheck source immutability, worksheet values,
+  plot bindings, axes, text state, OPJU reopen, and requested image/document exports.
+- Record the actual execution route and link the standalone verification report (`standalone-verify.json`
+  or worker verification report) into the normal delivery report. Programmatic checks leave visual
+  QA pending until the final export is inspected.
+
 ## Human visual checks
 
 - Open the PNG or TIF and inspect axes, titles, X/Y font consistency, labels, colors, line weights,
   colorbar separation, clipping, and unexpected objects.
+- **Mandatory overbar check**: Explicitly inspect every axis title, legend, curve label, and
+  annotation for unwanted horizontal overbars (`overline`) above plain text. If any overbar is
+  present, visual QA **fails** — never deliver an overbarred export and never convert text to
+  outlines/images to hide it; re-export via the dedicated standalone Origin process
+  (`references/native-text-rendering.md`).
 - Check that scientific direction and transforms match the figure contract.
 - Check that the figure remains readable at its intended physical size.
 - Allow legend overlap only when the legend remains editable and no data meaning is lost.
